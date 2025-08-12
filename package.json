@@ -1,0 +1,19 @@
+{
+  "name": "monorepo",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start:web": "yarn workspace @monorepo/web-app start",
+    "start:api": "yarn workspace @monorepo/api-server node src/index.js",
+    "dev": "concurrently \"yarn start:web\" \"yarn start:api\""
+  },
+  "dependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
